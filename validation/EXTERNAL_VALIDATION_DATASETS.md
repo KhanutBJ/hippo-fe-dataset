@@ -59,3 +59,25 @@ Vector directions, moments, muscle forces and the implant response were
 not compared. Hossain and Ghafoor are candidates for a separate coupon
 benchmark with matched geometry and loading. ACORN provides clinical
 endpoint context for a separate study.
+
+## Coupon benchmark results
+
+The Hossain specimen workbook matched 150 titanium curve IDs. Within each of
+the 30 variant-orientation groups, five replicates were used to compute sample
+standard deviations and coefficients of variation. The median within-group
+elastic modulus coefficient of variation was 1.51%, with a range of 0.51% to
+11.36%. Group mean modulus ranged from 273 to 804 MPa. The measured coupon
+modulus includes the effect of the lattice architecture and differs from the
+bulk solid titanium modulus. See the [group statistics](Hossain_Ti6Al4V_variability.csv),
+[summary](Hossain_Ti6Al4V_variability.json), and [raw curve quality audit](Hossain_coupon_curve_audit.json).
+[Source workbook and curves](https://data.mendeley.com/datasets/sx426rr8k4/1)
+
+The Ghafoor study reported compressive yield increases of about 99% for OOCS
+and 89% for HRS between the zero-field and 0.42 T processing conditions. A
+nominal model holding geometry, elastic properties, and boundary conditions
+fixed gives the same response under both process labels. This is a check of
+the fixed-material assumption. A quantitative coupon FE comparison still
+needs interoperable CAD or meshes, the mapping to measured traces, and a
+common elastic fit window. The frozen HIPPO model has no yield prediction.
+[Process sensitivity check](Ghafoor_process_assumption_check.json) ·
+[Source study](https://www.sciencedirect.com/science/article/pii/S0924013626003122)
