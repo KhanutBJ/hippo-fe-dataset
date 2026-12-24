@@ -27,3 +27,7 @@ The CT source cohort consists of women over 55 scanned for contralateral hip art
 Derived from [HFValid v3](https://amsacta.unibo.it/id/eprint/8431/), Aldieri A, La Mattina AA, Szyszko JA, Baruffaldi F, Viceconti M (2025), University of Bologna, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Changes include proximal cropping, generated implant geometries, and finite-element simulation. The source CTs and masks are **not** redistributed here; obtain them from the original repository and follow its license.
 
 This release contains the verified numerical subset. The local comprehensive archive also contains source CT-derived geometry and separately gathered physical-evidence files; those files are excluded from this public package. This repo makes no claim that those external experiments validate the generated implants.
+
+## Validation follow-up
+
+See [the follow-up audit](validation/README.md) for verified strict CUDA reruns, the first 0.2 mm geometry and memory checks, and the measured-load comparison.
