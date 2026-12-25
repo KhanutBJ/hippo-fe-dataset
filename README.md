@@ -1,33 +1,71 @@
-# HIPPO 281-design finite-element numerical dataset
+# HIPPO · Hip implant finite element benchmark
 
-This public subset contains **281 verified 0.4 mm numerical summaries** for 93 de-identified HFValid femur cases. Each design has four simulated load/interface conditions, giving 1,124 rows. It contains **no CT images, patient records, third-party experimental figures, or physical test data**. No model training is included.
+HIPPO is a research dataset for comparing how simulated femoral stem designs change bone loading, stem stress, and motion at the bone–implant interface. It contains **1,124 tabular simulation results** for **281 stem designs on 93 CT-derived femur cases**. Each row describes one stem design under one prescribed load and interface condition at **0.4 mm** resolution.
 
-## Contents
+**[Load the ML dataset](#quickstart) · [Download the frozen CSV release](https://github.com/KhanutBJ/hippo-fe-dataset/releases/tag/v0.1.0) · [Read the data dictionary](docs/data-dictionary.md) · [Check validation progress](validation/README.md)**
 
-- `whole_pore/0.4mm/Pat*/<design>.csv`: 281 raw per-design result files.
-- `design_manifest.csv`: design, split, geometry and CSV digests, provider provenance, and frozen mesh-screen status.
-- `quality_flags.csv`: residual-gate and mesh-sensitivity flags.
-- `patient_splits_0p4mm.json`: original patient-level 65/14/14 train/validation/test split.
-- `independent_audit.json`, `metric_profile.csv`, `table_crosscheck.json`: verification and metric summaries.
-- `PAT062_STRICT_REFERENCE_PARITY.json`: separate strict CUDA parity for the three historical Pat062 designs.
-- `SHA256SUMS.txt`: per-file digests. The source 281-design checkpoint and its mirror both have SHA-256 `843b33e71195e71ff8bb53f46a5906a0dedbe969c9b6b491811add05200e1a58`.
+## What it’s for
 
-The design families are 93 solid, 93 graded gyroid, 93 graded diamond, and two freeform designs. Conditions are 1800 N axial or oblique loading with compliant or stiff interface. The CSV `whole_pore` name means the **whole proximal-femur computational crop**, not an anatomical whole femur.
+| Research question | How to use HIPPO |
+| --- | --- |
+| How does a design change simulated stress shielding for the same anatomy? | Compare solid, graded gyroid and graded diamond stems within the same case, load and interface. |
+| Can a tabular model estimate a simulation result on a held-out anatomy? | Use the fixed patient splits. Start with inputs known before solving and predict one outcome, such as `shielding_pct`. |
+| How stable are the conclusions? | Use the [mesh and numerical checks](validation/README.md) to flag sensitive comparisons. Report shielding, stress and interface motion separately. |
 
-## Interpretation and limits
+The public benchmark provides summary tables. Image, geometry field and patient outcome tasks require additional data. Clinical prediction and implant selection require matched clinical or experimental evidence.
 
-All 281 designs have four complete conditions, consistent patient/split/geometry hashes, and pass the original equilibrium checks (`elastic_residual` and `intact_elastic_residual` ≤ `1e-6`, force balance ≤ `0.03 N`, intact work error ≤ `0.01 N mm`). A later GPU criterion required residual < `1.5e-9`; 253 rows from 123 earlier-checkpoint designs exceed that later threshold, with a maximum of `2.0561e-9`. Three of those designs have separate strict Pat062 reference proof; the rest do not. `quality_flags.csv` records this distinction.
+## Quickstart
 
-The 2 mm to 0.4 mm comparison flags mesh-sensitive results: 10 of 93 patients changed their simulated shielding winner, and 83 of 192 comparable design pairs reversed shielding order. There are no independent 0.2 mm solutions. `connected_fraction` is always 1, while `area_fraction_motion_over_150` is always 0, so these columns provide no predictive variation.
+~~~bash
+git clone https://github.com/KhanutBJ/hippo-fe-dataset.git
+cd hippo-fe-dataset
+python -m pip install datasets
+~~~
 
-The CT source cohort consists of women over 55 scanned for contralateral hip arthroplasty planning. These are **simulation labels**, with prescribed loads and a fixed HU-to-modulus law. They have not been validated against matched physical stem tests or clinical outcomes. A lower numerical residual does not establish clinical accuracy or mesh-independent rankings. Use patient-grouped splits and report performance separately for mesh-sensitive designs.
+~~~python
+from datasets import load_dataset
 
-## Source and attribution
+splits = ("train", "validation", "test")
+hippo = load_dataset(
+    "parquet",
+    data_files={split: f"hf/data/{split}.parquet" for split in splits},
+)
 
-Derived from [HFValid v3](https://amsacta.unibo.it/id/eprint/8431/), Aldieri A, La Mattina AA, Szyszko JA, Baruffaldi F, Viceconti M (2025), University of Bologna, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Changes include proximal cropping, generated implant geometries, and finite-element simulation. The source CTs and masks are **not** redistributed here; obtain them from the original repository and follow its license.
+inputs = ["family", "load", "interface", "stem_voxel_count"]
+target = "shielding_pct"
+print(hippo["train"].select_columns(inputs + [target])[0])
+~~~
 
-This release contains the verified numerical subset. The local comprehensive archive also contains source CT-derived geometry and separately gathered physical-evidence files; those files are excluded from this public package. This repo makes no claim that those external experiments validate the generated implants.
+| Split | Cases | Designs | Scenario rows |
+| --- | ---: | ---: | ---: |
+| Train | 65 | 197 | 788 |
+| Validation | 14 | 42 | 168 |
+| Test | 14 | 42 | 168 |
+| **Total** | **93** | **281** | **1,124** |
 
-## Validation follow-up
+All designs and scenarios for a case stay in one split. Preserve these groups when tuning or resampling. The four conditions combine axial or oblique **1,800 N** loading with compliant or stiff interfaces. The release includes 93 solid, 93 graded gyroid, 93 graded diamond, and two freeform designs.
 
-See [the follow-up audit](validation/README.md) for verified strict CUDA reruns, the first 0.2 mm geometry and memory checks, and the measured-load comparison.
+## Repository map
+
+| Path | What to open |
+| --- | --- |
+| [`hf/`](hf/README.md) | Hugging Face dataset card, split Parquet files, and [column roles for ML](hf/task_columns.json) |
+| [`docs/`](docs/README.md) | Dataset construction, data dictionary, and evaluation guide |
+| [`whole_pore/0.4mm/`](whole_pore/0.4mm) | Frozen per-design CSVs, for example [Pat001 solid](whole_pore/0.4mm/Pat001/solid.csv) |
+| [`design_manifest.csv`](design_manifest.csv) · [`patient_splits_0p4mm.json`](patient_splits_0p4mm.json) | Design keys, source hashes, and patient assignments |
+| [`quality_flags.csv`](quality_flags.csv) · [`independent_audit.json`](independent_audit.json) | Frozen quality flags and independent verification counts |
+| [`validation/`](validation/README.md) | Ongoing strict CUDA reruns, mesh evidence, and external benchmark comparisons |
+| [`scripts/export_hf.py`](scripts/export_hf.py) · [`SHA256SUMS.txt`](SHA256SUMS.txt) | Rebuild the ML view and verify repository files |
+
+The Parquet files reshape **v0.1.0** and its split metadata. The [strict CUDA follow-up](validation/README.md) publishes reruns separately. This lets experiments cite stable labels while newer verification evidence arrives.
+
+## Read before using
+
+- All 281 frozen designs passed the original equilibrium checks. A tighter CUDA residual gate is tracked in the live [validation report](validation/README.md).
+- Mesh resolution matters. Comparing 2 mm and 0.4 mm changed the minimum-shielding design for 10 of 93 cases. Independent full-case 0.2 mm solutions are still pending. [Audit](independent_audit.json)
+- The input cohort consists of women over 55 from HFValid, and the simulated domain is the proximal femur crop. The results depend on that cohort, prescribed loads, interface conditions, and the material model. [Dataset card](docs/dataset-card.md)
+- For supervised learning, keep patient identifiers, solver diagnostics, outcome-derived flags, and other simulated outcome columns out of the feature set. Two outcome fields are constant. [Evaluation guide](docs/ml-guide.md)
+
+## Attribution
+
+Cite the [HIPPO release](https://github.com/KhanutBJ/hippo-fe-dataset/releases/tag/v0.1.0) and the upstream **HFValid v3** dataset by Aldieri, La Mattina, Szyszko, Baruffaldi, and Viceconti (2025), University of Bologna. HIPPO uses derived proximal crops, generated stem designs, and simulated mechanical outcomes. The upstream imaging and masks are available under CC BY 4.0 at their source. [HFValid v3 and source license](https://amsacta.unibo.it/id/eprint/8431/)
