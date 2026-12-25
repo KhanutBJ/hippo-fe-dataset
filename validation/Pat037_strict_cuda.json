@@ -16,6 +16,34 @@
         "interface_tangential_p95_um": 3.43104389344262e-09,
         "fatigue_goodman_p99_30": 1.1198042493276716e-11
       }
+    },
+    {
+      "design": "diamond_graded",
+      "verified_packet_sha256": "0725e4a1801ccf0eaa24192b36865d70e84e5a5005876d829d169663e4b18a6c",
+      "strict_csv_sha256": "42906f469d2588bd7ff8f139f8cd91a021f668d92e315588a59c385c6d024291",
+      "original_csv_sha256": "e49a53d68cd41c5bb0e6afffb172f262e0c894af9dfc4c6070187f6e3475910e",
+      "max_new_elastic_residual": 8.503996387080924e-10,
+      "max_new_intact_residual": 7.264710426542749e-10,
+      "max_absolute_metric_delta": {
+        "shielding_pct": 8.003624429875345e-09,
+        "stem_vm_element_peak_p99_MPa": 1.179267883344437e-08,
+        "interface_tangential_p95_um": 5.975959282977783e-09,
+        "fatigue_goodman_p99_30": 4.010553000810546e-11
+      }
+    },
+    {
+      "design": "gyroid_graded",
+      "verified_packet_sha256": "2c9a5c05c95b90166424a01340311f318ce289828a9140749bab77fc7814f324",
+      "strict_csv_sha256": "cf7bc9e9691a8d7735e8cce70c0dc2f64869cc705bc8c2b7a768072e9508bf77",
+      "original_csv_sha256": "afa715ac6421d2e9146a641009311f7eb036ee3b879cb1a99529141a9d4eafba",
+      "max_new_elastic_residual": 8.893632825353378e-10,
+      "max_new_intact_residual": 7.264710426542749e-10,
+      "max_absolute_metric_delta": {
+        "shielding_pct": 6.9236669730798894e-09,
+        "stem_vm_element_peak_p99_MPa": 2.483980665601848e-08,
+        "interface_tangential_p95_um": 3.084892341576051e-09,
+        "fatigue_goodman_p99_30": 8.447725852178678e-11
+      }
     }
   ]
 }
