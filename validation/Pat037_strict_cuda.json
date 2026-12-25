@@ -1,0 +1,21 @@
+{
+  "patient": "Pat037",
+  "device": "Tesla T4",
+  "threshold": 1.5e-09,
+  "rows": [
+    {
+      "design": "solid",
+      "verified_packet_sha256": "954bcb1116d1186591924fe7f2e424277ae29624e88e7264a7397161577ff5e9",
+      "strict_csv_sha256": "6d5aefc2a461b919b7b10091830280bea0c5a04bd9b1cdb880d75817d1c88b14",
+      "original_csv_sha256": "98e774c378e704963be4610a4befa4944b14c008c6994705f273732a3561bd85",
+      "max_new_elastic_residual": 9.407138870713306e-10,
+      "max_new_intact_residual": 7.264710426542749e-10,
+      "max_absolute_metric_delta": {
+        "shielding_pct": 8.965656661530375e-09,
+        "stem_vm_element_peak_p99_MPa": 3.2926834592217347e-09,
+        "interface_tangential_p95_um": 3.43104389344262e-09,
+        "fatigue_goodman_p99_30": 1.1198042493276716e-11
+      }
+    }
+  ]
+}
