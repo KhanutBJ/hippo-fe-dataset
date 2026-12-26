@@ -16,6 +16,20 @@
         "interface_tangential_p95_um": 5.8544845416008684e-08,
         "fatigue_goodman_p99_30": 7.977768445854849e-10
       }
+    },
+    {
+      "design": "gyroid_graded",
+      "verified_packet_sha256": "d0a234e68ae4c609a3b7a9e62d66dfef1a660a46d65f05ac3e0f918c986737cd",
+      "strict_csv_sha256": "da2d2c95941a03ee0f77f2790a3809093572891fdd4bab439c55f7ddd0acbdbc",
+      "original_csv_sha256": "3afef3d8f7b6051c1b1155aae547d64878574961a80b64585d9e1e824d62d4fa",
+      "max_new_elastic_residual": 9.671986763187998e-10,
+      "max_new_intact_residual": 6.955590811090648e-10,
+      "max_absolute_metric_delta": {
+        "shielding_pct": 5.376099849740967e-07,
+        "stem_vm_element_peak_p99_MPa": 5.458677065917072e-07,
+        "interface_tangential_p95_um": 6.63234089870457e-08,
+        "fatigue_goodman_p99_30": 1.856433395897028e-09
+      }
     }
   ]
 }
