@@ -1,0 +1,49 @@
+{
+  "patient": "Pat087",
+  "device": "Tesla T4",
+  "threshold": 1.5e-09,
+  "rows": [
+    {
+      "design": "solid",
+      "verified_packet_sha256": "7fd1222daaa82be304cd4878aa692e50d385f862693b5abd542352e3985aac93",
+      "strict_csv_sha256": "fed9f1b8ccd597b61352c0bd53ce8438f1a1c7da40c4d4f6821c09107414eaa1",
+      "original_csv_sha256": "285ab77eb3019f928bee8688e6e5b3887a3b2ab43e44a0fd6c6bb7d3dd13054d",
+      "max_new_elastic_residual": 9.018111564262989e-10,
+      "max_new_intact_residual": 7.308553626232264e-10,
+      "max_absolute_metric_delta": {
+        "shielding_pct": 5.19967557011114e-07,
+        "stem_vm_element_peak_p99_MPa": 3.0689115249060706e-07,
+        "interface_tangential_p95_um": 5.748775322444999e-08,
+        "fatigue_goodman_p99_30": 1.0437015973696617e-09
+      }
+    },
+    {
+      "design": "diamond_graded",
+      "verified_packet_sha256": "fa9e0914080a62b44520117dd92b85b2f3206fc6a9d0982f553cf253a97b27d2",
+      "strict_csv_sha256": "2e9e0fb8ca0c22ca7d6acc6be168383128d7ab3d39827c081615d284a0b4befb",
+      "original_csv_sha256": "973d52a5ddbb8790e3800623b7bacf4075aded4b6310c12ead311498cb313a6b",
+      "max_new_elastic_residual": 8.086080133232252e-10,
+      "max_new_intact_residual": 7.308553626232264e-10,
+      "max_absolute_metric_delta": {
+        "shielding_pct": 6.943339414533511e-07,
+        "stem_vm_element_peak_p99_MPa": 4.45435787810311e-07,
+        "interface_tangential_p95_um": 3.994844455235125e-08,
+        "fatigue_goodman_p99_30": 1.5148759469063577e-09
+      }
+    },
+    {
+      "design": "gyroid_graded",
+      "verified_packet_sha256": "6d16ed6b820cb5fd6e3dfdb35d7753101f7cf255cb9fa562a55b10ae8e67d48d",
+      "strict_csv_sha256": "b2b26159b749b9a88af5ba6c3d9d5bc0a6c70395f6004ae4ddec15a8f502a492",
+      "original_csv_sha256": "881166b0cb44aecfcb939010312c220c87cb1620ed6207dfd9a199c16db5ecf7",
+      "max_new_elastic_residual": 8.676031559333114e-10,
+      "max_new_intact_residual": 7.308553626232264e-10,
+      "max_absolute_metric_delta": {
+        "shielding_pct": 7.033482702922811e-07,
+        "stem_vm_element_peak_p99_MPa": 6.915123123008016e-07,
+        "interface_tangential_p95_um": 1.1689803258718712e-07,
+        "fatigue_goodman_p99_30": 2.351753958240721e-09
+      }
+    }
+  ]
+}
